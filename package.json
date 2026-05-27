@@ -1,0 +1,21 @@
+{
+  "name": "pomodoro-app",
+  "version": "1.0.0",
+  "description": "桌面番茄钟应用",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging"
+  },
+  "keywords": [
+    "pomodoro",
+    "timer",
+    "productivity"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-reload": "^2.0.0-alpha.1"
+  }
+}

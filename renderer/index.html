@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 窗口标题栏 - 可拖拽区域 -->
+    <header class="title-bar" style="-webkit-app-region: drag">
+      <div class="window-controls" style="-webkit-app-region: no-drag">
+        <button id="closeBtn" class="window-btn close" title="关闭"></button>
+        <button id="minimizeBtn" class="window-btn minimize" title="最小化"></button>
+        <button id="pinBtn" class="window-btn pin" title="置顶">📌</button>
+      </div>
+      <span class="app-title">番茄钟</span>
+      <button id="themeBtn" class="theme-btn" title="切换主题">🌙</button>
+    </header>
+
+    <main class="main-content">
+      <!-- 模式切换 -->
+      <div class="mode-segment">
+        <button class="mode-btn active" data-mode="work">专注</button>
+        <button class="mode-btn" data-mode="shortBreak">短休</button>
+        <button class="mode-btn" data-mode="longBreak">长休</button>
+      </div>
+
+      <!-- 环形进度条 -->
+      <div class="progress-ring-container">
+        <svg class="progress-ring" width="200" height="200">
+          <circle
+            class="progress-ring-bg"
+            cx="100"
+            cy="100"
+            r="90"
+            fill="none"
+            stroke-width="8"
+          />
+          <circle
+            class="progress-ring-progress"
+            id="progressRing"
+            cx="100"
+            cy="100"
+            r="90"
+            fill="none"
+            stroke-width="8"
+            stroke-linecap="round"
+          />
+        </svg>
+        <div class="timer-text">
+          <span id="timer">25:00</span>
+        </div>
+      </div>
+
+      <!-- 控制按钮 -->
+      <div class="controls">
+        <button id="resetBtn" class="control-btn secondary" title="重置">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+        <button id="startBtn" class="control-btn primary">开始</button>
+        <button id="pauseBtn" class="control-btn primary hidden">暂停</button>
+      </div>
+
+      <!-- 统计面板 -->
+      <div class="stats-card">
+        <div class="stat-item">
+          <span class="stat-value" id="todayCount">0</span>
+          <span class="stat-label">今日</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-value" id="totalCount">0</span>
+          <span class="stat-label">总计</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- 设置按钮 -->
+    <button id="settingsBtn" class="settings-btn" title="设置">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+    </button>
+
+    <!-- 设置面板 -->
+    <div id="settingsPanel" class="settings-panel hidden">
+      <div class="settings-header">
+        <h2>设置</h2>
+        <button id="closeSettings" class="close-btn">✕</button>
+      </div>
+      <div class="settings-content">
+        <div class="setting-item">
+          <label for="workDuration">专注时长 (分钟)</label>
+          <input type="number" id="workDuration" min="1" max="120" value="25">
+        </div>
+        <div class="setting-item">
+          <label for="shortBreakDuration">短休息 (分钟)</label>
+          <input type="number" id="shortBreakDuration" min="1" max="30" value="5">
+        </div>
+        <div class="setting-item">
+          <label for="longBreakDuration">长休息 (分钟)</label>
+          <input type="number" id="longBreakDuration" min="1" max="60" value="15">
+        </div>
+        <div class="setting-item">
+          <label class="checkbox-label">
+            <input type="checkbox" id="soundEnabled" checked>
+            <span class="checkbox-custom"></span>
+            启用声音提醒
+          </label>
+        </div>
+        <button id="saveSettings" class="save-btn">保存设置</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

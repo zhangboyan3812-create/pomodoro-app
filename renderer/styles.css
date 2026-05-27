@@ -1,0 +1,650 @@
+/* ============================================
+   苹果风格番茄钟 - 样式表
+   ============================================ */
+
+/* --- CSS 变量（主题系统） --- */
+:root,
+[data-theme="light"] {
+  /* 毛玻璃色彩 - 浅色模式 */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --glass-blur: 20px;
+
+  /* 文字色彩 */
+  --text-primary: rgba(0, 0, 0, 0.85);
+  --text-secondary: rgba(0, 0, 0, 0.5);
+  --text-inverse: #fff;
+
+  /* 主题色 - 番茄红 */
+  --accent: #ff6b6b;
+  --accent-hover: #ff5252;
+  --accent-glow: rgba(255, 107, 107, 0.3);
+
+  /* 背景渐变色 */
+  --bg-gradient-start: #f5f5f7;
+  --bg-gradient-end: #e8e8ed;
+
+  /* 控制按钮 */
+  --btn-glass-bg: rgba(0, 0, 0, 0.08);
+  --btn-glass-hover: rgba(0, 0, 0, 0.12);
+  --btn-primary-bg: var(--accent);
+  --btn-primary-text: #fff;
+
+  /* 环形进度条 */
+  --ring-bg: rgba(0, 0, 0, 0.08);
+  --ring-progress: var(--accent);
+  --timer-color: rgba(0, 0, 0, 0.85);
+
+  /* 统计卡片 */
+  --stat-bg: rgba(0, 0, 0, 0.04);
+  --stat-divider: rgba(0, 0, 0, 0.1);
+
+  /* 模式选择 */
+  --mode-bg: rgba(0, 0, 0, 0.06);
+  --mode-active-bg: var(--accent);
+  --mode-active-text: #fff;
+  --mode-text: rgba(0, 0, 0, 0.6);
+  --mode-hover-bg: rgba(0, 0, 0, 0.1);
+
+  /* 设置面板 */
+  --settings-overlay: rgba(0, 0, 0, 0.4);
+  --input-bg: rgba(0, 0, 0, 0.06);
+  --input-border: rgba(0, 0, 0, 0.1);
+  --input-focus-border: var(--accent);
+
+  /* 窗口控制按钮 */
+  --close-color: #ff5f57;
+  --minimize-color: #fdbc40;
+}
+
+[data-theme="dark"] {
+  /* 毛玻璃色彩 - 深色模式 */
+  --glass-bg: rgba(30, 30, 35, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --glass-blur: 20px;
+
+  /* 文字色彩 */
+  --text-primary: rgba(255, 255, 255, 0.92);
+  --text-secondary: rgba(255, 255, 255, 0.5);
+  --text-inverse: #fff;
+
+  /* 主题色 - 番茄红（深色模式保持鲜艳） */
+  --accent: #ff6b6b;
+  --accent-hover: #ff5252;
+  --accent-glow: rgba(255, 107, 107, 0.4);
+
+  /* 背景渐变色 */
+  --bg-gradient-start: #1a1a1e;
+  --bg-gradient-end: #0d0d0f;
+
+  /* 控制按钮 */
+  --btn-glass-bg: rgba(255, 255, 255, 0.1);
+  --btn-glass-hover: rgba(255, 255, 255, 0.15);
+  --btn-primary-bg: var(--accent);
+  --btn-primary-text: #fff;
+
+  /* 环形进度条 */
+  --ring-bg: rgba(255, 255, 255, 0.1);
+  --ring-progress: var(--accent);
+  --timer-color: rgba(255, 255, 255, 0.92);
+
+  /* 统计卡片 */
+  --stat-bg: rgba(255, 255, 255, 0.06);
+  --stat-divider: rgba(255, 255, 255, 0.1);
+
+  /* 模式选择 */
+  --mode-bg: rgba(255, 255, 255, 0.08);
+  --mode-active-bg: var(--accent);
+  --mode-active-text: #fff;
+  --mode-text: rgba(255, 255, 255, 0.6);
+  --mode-hover-bg: rgba(255, 255, 255, 0.12);
+
+  /* 设置面板 */
+  --settings-overlay: rgba(0, 0, 0, 0.6);
+  --input-bg: rgba(255, 255, 255, 0.08);
+  --input-border: rgba(255, 255, 255, 0.12);
+  --input-focus-border: var(--accent);
+
+  /* 窗口控制按钮 */
+  --close-color: #ff5f57;
+  --minimize-color: #fdbc40;
+}
+
+/* --- 基础重置与全局样式 --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+    'Helvetica Neue', 'Inter', sans-serif;
+  background: transparent;
+  color: var(--text-primary);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- 应用容器（主毛玻璃窗口） --- */
+.app-container {
+  position: relative;
+  width: 360px;
+  height: 480px;
+  margin: 0 auto;
+  padding: 0;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  /* 进入动画 */
+  animation: windowAppear 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- 窗口标题栏 --- */
+.title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.window-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.window-btn {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  position: relative;
+}
+
+.window-btn.close {
+  background: var(--close-color);
+}
+.window-btn.minimize {
+  background: var(--minimize-color);
+}
+.window-btn.pin {
+  background: transparent;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  opacity: 0.4;
+  margin-left: 4px;
+  transition: opacity 0.2s ease;
+}
+.window-btn.pin:hover {
+  opacity: 0.8;
+}
+.window-btn.pin.active {
+  opacity: 1;
+}
+
+/* macOS 风格：悬停时显示图标 */
+.window-btn.close::after { content: '✕'; opacity: 0; }
+.window-btn.minimize::after { content: '−'; opacity: 0; }
+.window-btn:hover::after { opacity: 0.6; }
+.window-btn:active { transform: scale(0.85); }
+
+.app-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.3px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.theme-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: var(--btn-glass-bg);
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-btn:hover {
+  background: var(--btn-glass-hover);
+  transform: scale(1.1);
+}
+
+/* --- 主要内容区 --- */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px 20px;
+  justify-content: space-between;
+}
+
+/* --- 模式选择（分段控件风格） --- */
+.mode-segment {
+  display: flex;
+  background: var(--mode-bg);
+  border-radius: 10px;
+  padding: 3px;
+  width: 100%;
+  max-width: 240px;
+  flex-shrink: 0;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mode-text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.mode-btn:hover {
+  color: var(--text-primary);
+  background: var(--mode-hover-bg);
+}
+
+.mode-btn.active {
+  background: var(--mode-active-bg);
+  color: var(--mode-active-text);
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+}
+
+/* --- 环形进度条 --- */
+.progress-ring-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+.progress-ring-bg {
+  stroke: var(--ring-bg);
+  transition: stroke 0.5s ease;
+}
+
+.progress-ring-progress {
+  stroke: var(--ring-progress);
+  stroke-dasharray: 565.48; /* 2 * π * 90 */
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              stroke 0.5s ease;
+}
+
+.timer-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+#timer {
+  display: block;
+  font-size: 52px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -2px;
+  color: var(--timer-color);
+  transition: color 0.5s ease;
+}
+
+/* --- 控制按钮 --- */
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.control-btn {
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.control-btn:active {
+  transform: scale(0.92);
+}
+
+/* 主要按钮（开始/暂停） */
+.control-btn.primary {
+  min-width: 112px;
+  padding: 12px 32px;
+  border-radius: 25px;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+.control-btn.primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+/* 次要按钮（重置） */
+.control-btn.secondary {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--btn-glass-bg);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-btn.secondary:hover {
+  background: var(--btn-glass-hover);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.control-btn.hidden {
+  display: none;
+}
+
+/* --- 统计卡片 --- */
+.stats-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: var(--stat-bg);
+  border-radius: 14px;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 180px;
+  transition: background 0.3s ease;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--stat-divider);
+}
+
+/* --- 设置按钮 --- */
+.settings-btn {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: var(--btn-glass-bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 10;
+}
+
+.settings-btn:hover {
+  background: var(--btn-glass-hover);
+  color: var(--text-primary);
+  transform: rotate(30deg);
+}
+
+/* --- 设置面板 --- */
+.settings-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--settings-overlay);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 20px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.settings-panel.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.95);
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-shrink: 0;
+}
+
+.settings-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.close-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: var(--btn-glass-bg);
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: var(--btn-glass-hover);
+  color: var(--text-primary);
+}
+
+.settings-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.setting-item {
+  margin-bottom: 18px;
+}
+
+.setting-item label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+}
+
+.setting-item input[type="number"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.setting-item input[type="number"]:focus {
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* 复选框样式 */
+.checkbox-label {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  display: none;
+}
+
+.checkbox-custom {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid var(--input-border);
+  background: var(--input-bg);
+  position: relative;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.checkbox-label input:checked + .checkbox-custom {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.checkbox-label input:checked + .checkbox-custom::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* 保存按钮 */
+.save-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 6px;
+  font-family: inherit;
+}
+
+.save-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.save-btn:active {
+  transform: scale(0.98);
+}
+
+/* --- 动画关键帧 --- */
+@keyframes windowAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* --- 滚动条样式（设置面板） --- */
+.settings-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.settings-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.settings-content::-webkit-scrollbar-thumb {
+  background: var(--btn-glass-bg);
+  border-radius: 2px;
+}
